@@ -1,0 +1,39 @@
+\begin{table}[p]
+\centering
+\caption{Instrumental-variable estimates of the association between long-term fine particulate matter exposure and adult physical inactivity, 154 countries, 2000--2020}
+\label{tab:iv_main}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular*}{\dimexpr\textwidth+40pt\relax}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{5.3cm}ccccr@{}}
+\toprule
+ & \multicolumn{3}{c}{Estimate (95\% CI)} & & \\
+\cmidrule(lr){2-4}
+Specification & Both sexes & Men & Women & $F^{\mathrm{a}}$ & $N$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel A. Instrument--exposure association (first stage)$^{\mathrm{b}}$}} \\
+Log imported-pollution index & 1.12 (0.84 to 1.40) & Same & Same & 59.8 & 3234 \\
+\addlinespace[0.35em]
+\multicolumn{6}{@{}l}{\textit{Panel B. Physical inactivity, percentage-point difference per 10\% higher PM$_{2.5}$}} \\
+IV, imported-pollution index (main analysis) & 2.46 (1.32 to 3.60) & 1.74 (0.76 to 2.71) & 3.14 (1.79 to 4.49) & 59.8 & 3234 \\
+IV, directional foreign emissions$^{\mathrm{c}}$ & 2.63 (1.35 to 3.92) & 1.88 (0.76 to 3.00) & 3.33 (1.82 to 4.84) & 37.8 & 3234 \\
+OLS, not instrumented & 0.30 (0.03 to 0.58) & 0.24 ($-$0.02 to 0.49) & 0.37 (0.06 to 0.68) & --- & 3234 \\
+\addlinespace[0.35em]
+\multicolumn{6}{@{}l}{\textit{Panel C. Strata and sensitivity analyses of the main analysis, both sexes$^{\mathrm{d}}$}} \\
+Low- and middle-income countries (115 countries) & 1.87 (0.13 to 3.61) &  &  & 17.1 & 2415 \\
+High-income countries (39 countries) & 2.14 (0.79 to 3.49) &  &  & 37.9 & 819 \\
+Region-specific year fixed effects & 2.81 (0.78 to 4.84) &  &  & 20.0 & 3234 \\
+\input{../tables/final/Table1_rows_trends.tex}
+Additional wind-condition controls & 2.50 (1.33 to 3.67) &  &  & 56.2 & 3234 \\
+Two-way clustering, country and year & 2.46 (1.20 to 3.72) &  &  & 26.5 & 3234 \\
+\input{../tables/final/Table1_rows_adjustment.tex}
+Excluding Europe and Central Asia$^{\dagger}$ & 1.53 ($-$1.58 to 4.64) &  &  & 5.8 & 2310 \\
+Excluding each other region in turn (range)$^{\mathrm{f}}$ & 2.08 to 2.81 &  &  & 55.7--63.6 & 2352--3192 \\
+\input{../tables/final/Table1_panelE.tex}
+\bottomrule
+\end{tabular*}}
+\par\smallskip
+\begin{minipage}{\textwidth}\scriptsize
+Estimates with 95\% confidence intervals. Exposure is annual population-weighted PM$_{2.5}$ on a log scale divided by $\ln(1.1)$, so one unit corresponds to 10\% higher PM$_{2.5}$; the outcome is the age-standardised prevalence of physical inactivity (\%). All models are estimated on country--years with country and year fixed effects, six meteorological covariates (temperature, precipitation, cloud cover, frost days, vapour pressure, wet days) and three socioeconomic covariates (log GDP per capita, crude death rate, urban population share), with standard errors clustered by country (154 clusters unless stated). $^{\mathrm{a}}$Kleibergen--Paap rk Wald $F$ statistic for the excluded instrument(s); $F<10$ is a conventional warning threshold for a weak instrument, and $F\geq10$ does not by itself guarantee valid conventional intervals. $^{\mathrm{b}}$Change in scaled log PM$_{2.5}$ per one-unit higher log imported-pollution index, identical for the three outcomes. The index sums monthly emissions of four gaseous precursors (sulphur dioxide, nitrogen oxides, ammonia, non-methane volatile organic compounds) and two carbonaceous components (black and organic carbon) from all foreign countries, weighted by source--receptor distance and monthly wind alignment; domestic emissions are excluded. The Anderson--Rubin test of a null IV coefficient gave $P<0.001$ for the main analysis and $P=0.002$ for the directional instrument. $^{\mathrm{c}}$Distance-weighted foreign emissions in four fixed compass sectors, without monthly wind alignment (four instruments; Hansen $P=0.830$). A third instrument set based on wind-direction counts by region was weak ($F=4.8$) and is reported in Supplementary Table~\ref{tab:overall_models}. $^{\mathrm{d}}$Separate models; no formal test compared strata. Region-specific year fixed effects replace year fixed effects; wind-condition controls add annual mean wind speed, the share of stagnant months (mean speed below 1~m/s) and the share of months with wind from 180\textdegree--360\textdegree; two-way clustering uses 154 country and 21 year clusters. Country-specific linear trends interact country indicators with calendar year. Crude death rate in 2000 $\times$ year replaces the annual crude death rate by its 2000 value interacted with year indicators. $^{\dagger}$Weak instrument ($F<10$), so the conventional interval may be unreliable; Panel D gives the Anderson--Rubin set. Excluding Europe and Central Asia leaves 110 country clusters. $^{\mathrm{e}}$Logarithm of the GDP of foreign countries (192 countries with complete data for 2000--2020) weighted by the distance kernel of the instrument, $1/[1+(d/300\,\mathrm{km})^2]$, added to both stages. $^{\mathrm{f}}$Range of point estimates, $F$ statistics and sample sizes across six models, each excluding one of the other World Bank regions (112--152 country clusters). Sector-specific instruments are reported in Supplementary Table~\ref{tab:sector_iv}. $^{\mathrm{g}}$First stage, coefficient of the log imported-pollution index on scaled exposure; reduced form, coefficient of the same index on inactivity (percentage points); both with standard errors clustered by country. The Anderson--Rubin set contains the values of the IV coefficient not rejected at the 5\% level and remains valid when the instrument is weak. GDP, gross domestic product; IV, instrumental variable; $N$, country--years; OLS, ordinary least squares; PM$_{2.5}$, fine particulate matter with aerodynamic diameter $\leq$2.5~\textmu m; SE, standard error.
+\end{minipage}
+\end{table}

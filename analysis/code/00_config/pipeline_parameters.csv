@@ -1,0 +1,12 @@
+group,param,value,notes
+general,year_base,2020,Baseline year for PM2.5 projection anchoring
+general,outcome_var,PI0,Outcome used for main projection pipeline
+benchmark,beta_hat_PI0,2.461352,Benchmark IV coefficient for PI0
+benchmark,beta_se_PI0,0.579846,Benchmark IV standard error for PI0
+benchmark,beta_hat_PI1,1.736976,Benchmark IV coefficient for PI1
+benchmark,beta_se_PI1,0.496784,Benchmark IV standard error for PI1
+benchmark,beta_hat_PI2,3.141053,Benchmark IV coefficient for PI2
+benchmark,beta_se_PI2,0.689387,Benchmark IV standard error for PI2
+health,rr_acm,1.28,All-cause mortality RR from Lee et al. used in burden calculations
+health,phi,0.25,Friction-cost factor used in productivity loss calculations
+pairwise,sign_convention,second_minus_first,Uniform sign convention across pairwise outputs

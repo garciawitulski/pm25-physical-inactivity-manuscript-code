@@ -1,0 +1,153 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+% Palette adapted from the manuscript workflow diagram.
+\definecolor{cInput}{HTML}{6FA8B5}
+\definecolor{cInputBg}{HTML}{E1ECF0}
+\definecolor{cCore}{HTML}{1F3A4D}
+\definecolor{cCoreBg}{HTML}{E2E8EE}
+\definecolor{cOutput}{HTML}{B45309}
+\definecolor{cOutputBg}{HTML}{FDF1DD}
+\definecolor{cNote}{HTML}{6B7280}
+\definecolor{cNoteBg}{HTML}{F1F3F5}
+\definecolor{cInk}{HTML}{111827}
+\definecolor{cRule}{HTML}{1F2937}
+\definecolor{cBg}{HTML}{F8FAFC}
+\definecolor{cInstrument}{HTML}{1F7A6F}
+\definecolor{cEstimation}{HTML}{A63A50}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm,y=1cm,
+    font=\sffamily\scriptsize,
+    >={Stealth[length=2.2mm,width=1.6mm]},
+    every node/.style={align=center},
+    input/.style={draw=cInput,fill=cInputBg,line width=0.6pt,
+                  rounded corners=2pt,inner sep=3pt,
+                  text width=36mm,minimum height=15mm},
+    core/.style={draw=cCore,fill=cCoreBg,line width=0.65pt,
+                 rounded corners=2pt,inner sep=3pt,
+                 text width=38mm,minimum height=16mm},
+    output/.style={draw=cOutput,fill=cOutputBg,line width=0.65pt,
+                   rounded corners=2pt,inner sep=3pt,
+                   text width=38mm,minimum height=16mm},
+    note/.style={draw=cNote,dashed,fill=cNoteBg,line width=0.45pt,
+                 rounded corners=2pt,inner sep=3pt,
+                 text width=48mm,minimum height=13mm},
+    header/.style={font=\sffamily\bfseries\small},
+    flow/.style={->,draw=cRule,line width=0.55pt},
+    sflow/.style={->,draw=cNote,line width=0.45pt,dashed}
+]
+
+% ========================= INSTRUMENT CONSTRUCTION =========================
+\node[input] (windgrid) at (0,2.4) {%
+  \textbf{ERA5 wind at grid cells}\\[1pt]
+  \scriptsize receptor country $i$\\
+  \scriptsize year $t$, month $m$};
+
+\node[core] (windcountry) at (5.2,2.4) {%
+  \textbf{1. Receptor-country wind}\\[1pt]
+  \scriptsize one population-weighted\\
+  \scriptsize wind-from direction per month\\
+  \scriptsize (circular mean)};
+
+\node[core] (alignment) at (10.4,2.4) {%
+  \textbf{2. Identify upwind sources}\\[1pt]
+  \scriptsize compare receptor wind direction\\
+  \scriptsize with bearing from $i$ to $j$};
+
+\node[core] (contribution) at (15.6,2.4) {%
+  \textbf{3. Monthly source contribution}\\[1pt]
+  \scriptsize foreign emissions $\times$ distance weight\\
+  \scriptsize $\times$ directional alignment};
+
+\node[core] (annualindex) at (20.8,2.4) {%
+  \textbf{4. Annual instrument}\\[1pt]
+  \scriptsize sum across foreign sources\\
+  \scriptsize and 12 months; then take the log};
+
+% Auxiliary inputs to instrument construction.
+\node[input] (emissions) at (15.6,5.1) {%
+  \textbf{Foreign source emissions}\\[1pt]
+  \scriptsize country $j$ $\times$ year $\times$ month\\
+  \scriptsize six pollutant series summed};
+
+\node[input] (geography) at (10.4,5.1) {%
+  \textbf{Bilateral geography}\\[1pt]
+  \scriptsize source--receptor distance\\
+  \scriptsize and bearing from $i$ to $j$};
+
+% Population weights are shown between the two branches because the same
+% fixed surface is used to aggregate gridded wind and observed PM2.5.
+\node[note,text width=50mm] (population) at (5.2,0) {%
+  \textbf{Fixed LandScan population weights}\\[1pt]
+  \scriptsize used only to summarise gridded conditions\\
+  \scriptsize within the receptor country; not used to locate\\
+  \scriptsize or weight foreign emissions};
+
+% ============================== IV ESTIMATION ===============================
+\node[input] (pmgrid) at (0,-2.8) {%
+  \textbf{Observed PM$_{2.5}$ at grid cells}\\[1pt]
+  \scriptsize endogenous exposure measured\\
+  \scriptsize independently of the instrument};
+
+\node[core] (pmcountry) at (5.2,-2.8) {%
+  \textbf{Population-weighted PM$_{2.5}$}\\[1pt]
+  \scriptsize one observed exposure measure\\
+  \scriptsize per country and year};
+
+\node[core] (firststage) at (20.8,-2.8) {%
+  \textbf{5. First stage}\\[1pt]
+  \scriptsize does the imported-pollution index\\
+  \scriptsize predict observed country PM$_{2.5}$?};
+
+\node[core] (secondstage) at (26.0,-2.8) {%
+  \textbf{6. Second stage}\\[1pt]
+  \scriptsize predicted PM$_{2.5}$\\
+  \scriptsize $\longrightarrow$ physical inactivity};
+
+\node[output] (estimate) at (31.2,-2.8) {%
+  \textbf{IV estimate}\\[1pt]
+  \scriptsize percentage-point change in inactivity\\
+  \scriptsize per 10\% higher PM$_{2.5}$};
+
+% ================================ EDGES =====================================
+\draw[flow] (windgrid.east) -- (windcountry.west);
+\draw[flow] (windcountry.east) -- (alignment.west);
+\draw[flow] (alignment.east) -- (contribution.west);
+\draw[flow] (contribution.east) -- (annualindex.west);
+
+\draw[flow] (emissions.south) -- (contribution.north);
+\draw[flow] (geography.south) -- (alignment.north);
+\draw[flow] (geography.south east) to[out=-35,in=135] (contribution.north west);
+
+\draw[sflow] (population.north) -- (windcountry.south);
+\draw[sflow] (population.south) -- (pmcountry.north);
+
+\draw[flow] (pmgrid.east) -- (pmcountry.west);
+\draw[flow] (pmcountry.east) -- (firststage.west);
+\draw[flow] (annualindex.south) -- (firststage.north);
+\draw[flow] (firststage.east) -- (secondstage.west);
+\draw[flow] (secondstage.east) -- (estimate.west);
+
+% ============================== HEADERS =====================================
+\node[header,text=cInstrument] at (1.8,6.35) {INSTRUMENT CONSTRUCTION};
+\node[header,text=cEstimation] at (1.5,-4.55) {IV ESTIMATION};
+
+\begin{pgfonlayer}{background}
+  \draw[cInstrument,line width=0.45pt,dashed,opacity=0.40]
+    (-2.2,2.4) -- (23.2,2.4);
+  \draw[cEstimation,line width=0.45pt,dashed,opacity=0.40]
+    (-2.2,-2.8) -- (33.6,-2.8);
+  \node[fill=cBg,inner sep=7mm,
+        fit=(windgrid)(emissions)(geography)(annualindex)(pmgrid)(estimate)
+            (current bounding box)] {};
+\end{pgfonlayer}
+
+\end{tikzpicture}
+\end{document}

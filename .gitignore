@@ -20,3 +20,34 @@
 .Rproj.user/
 renv/library/
 renv/staging/
+
+# Copies of inputs and generated files under analysis/ (see analysis/README.md)
+/analysis/outputs/
+/analysis/data_raw/
+/analysis/*.dta
+/analysis/*.log
+/analysis/*.csv
+/analysis/*.nc
+/analysis/*.prj
+/analysis/*.cpg
+/analysis/**/*.log
+/analysis/Table_*.tex
+/analysis/code/20_IJE_revision/*.log
+/analysis/manuscript_IJE/revised/supplement/figures/*.aux
+/analysis/manuscript_IJE/revised/supplement/figures/*.log
+/analysis/WB_countries_Admin0_10m/
+/analysis/Population data/
+/analysis/PM2.5 projections/
+/analysis/manuscript_IJE/submitted/tables/final/
+/analysis/manuscript_IJE/submitted/tables/editable/
+/analysis/manuscript_IJE/submitted/tables/source/*.csv
+/analysis/manuscript_IJE/submitted/tables/source/*.json
+/analysis/manuscript_IJE/revised/figures/final/*
+!/analysis/manuscript_IJE/revised/figures/final/.gitkeep
+/analysis/manuscript_IJE/revised/figures/source/*.csv
+/analysis/manuscript_IJE/revised/tables/final/*
+!/analysis/manuscript_IJE/revised/tables/final/Table1_IV_estimates_template.tex
+/analysis/manuscript_IJE/revised/tables/editable/*
+!/analysis/manuscript_IJE/revised/tables/editable/.gitkeep
+/analysis/manuscript_IJE/revised/supplement/tables/*
+!/analysis/manuscript_IJE/revised/supplement/tables/.gitkeep

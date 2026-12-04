@@ -1,8 +1,11 @@
 # PM2.5 exposure and physical inactivity: manuscript code
 
-This repository contains the code and processed data accompanying the manuscript, *Impacts of long-term PM2.5 exposure on physical inactivity: quasi-experimental evidence and projected cobenefits of cleaner air pathways*.
+This repository contains the code and processed data accompanying the manuscript *Long-term exposure to fine particulate matter and physical inactivity: an instrumental-variable analysis of 154 countries* (International Journal of Epidemiology), and the figure code of its earlier version, *Impacts of long-term PM2.5 exposure on physical inactivity: quasi-experimental evidence and projected cobenefits of cleaner air pathways*.
 
-The minimum analytical and derived inputs needed to reproduce the five main-manuscript figures are included under `data/`. Generated artifacts are not tracked.
+- **`analysis/`** holds the full analysis code: instrument construction, estimation, sensitivity analyses, projections and attributable burden, the analyses added in the IJE revision, and the IJE tables and figures. `analysis/README.md` maps each result to its script.
+- **`R/`** and **`run_all.R`** reproduce the five main figures of the earlier version from the processed inputs in `data/`. These are described below.
+
+Generated artifacts are not tracked.
 
 ## Figure map
 
@@ -32,7 +35,9 @@ The repository includes the following processed inputs:
 Data_base.csv
 coef_allmodels_pm25.csv
 final_country_anio_panel.dta
+final_country_anio_panel_sector.dta
 PM25_mensual_pop_long.csv
+outputs/shift_upwind_country_year.csv
 outputs/derived/pm25_country_scenario_figure_data.csv
 outputs/derived/msa_temperature_style_previews/world_coords.csv
 outputs/derived/msa_temperature_style_previews/world_attributes.csv

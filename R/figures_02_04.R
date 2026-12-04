@@ -8,7 +8,7 @@ fig_dir <- file.path(code_root, "outputs")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ---------------------------------------------------------------------------
-# Style + helpers (BMJ style shared with the replication scripts)
+# Style + helpers
 # ---------------------------------------------------------------------------
 BLUE <- "#2A6EBB"; TEAL <- "#3FA396"; MAGENTA <- "#C6417F"; GOLD <- "#E8A013"
 INK <- "#1a1a1a"; INK2 <- "#4d4d4d"; MUTED <- "#7a7a7a"
