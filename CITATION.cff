@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript for the study and include the commit used when citing this code."
+type: software
+title: "PM2.5 exposure and physical inactivity: manuscript code"
+authors:
+  - family-names: García-Witulski
+    given-names: Christian
+  - family-names: Rabassa
+    given-names: Mariano
+repository-code: "https://github.com/garciawitulski/pm25-physical-inactivity-manuscript-code"
+url: "https://github.com/garciawitulski/pm25-physical-inactivity-manuscript-code"

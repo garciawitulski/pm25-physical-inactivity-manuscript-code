@@ -1,4 +1,5 @@
-# Manuscript Figure 5: distribution of productivity changes across strata.
+# Distribution of productivity changes across strata.
+# Figure 5 of the earlier manuscript; Supplementary Figure S8 of the IJE version.
 code_root <- get_code_root()
 source(file.path(code_root, "R", "common.R"))
 load_reproduction_packages()
@@ -13,8 +14,7 @@ country_scenario <- readr::read_csv(
 plot_cost_distribution_alluvial_scenarios <- function(output_dir, country_scenario, stem = "figure_5_cost_distribution_alluvial") {
   scenario_label_levels_this <- get_scenario_label_levels(country_scenario$scenario)
 
-  # Split country contributions by sign of the net cost change so the alluvial
-  # can carry direction (savings vs additional costs) instead of just magnitude.
+  # Classify country contributions as savings or additional costs.
   base_df <- country_scenario |>
     dplyr::filter(!is.na(net_saved_costs), !is.na(region_wb), !is.na(income_group3)) |>
     dplyr::mutate(
@@ -30,7 +30,7 @@ plot_cost_distribution_alluvial_scenarios <- function(output_dir, country_scenar
     dplyr::pull(region_wb)
 
   # One ribbon per region x income x scenario cell (absolute magnitudes); the
-  # savings-vs-added sign split is reported in figure 4, not drawn here.
+  # savings-vs-added sign split is reported in Figure 4 of the earlier manuscript.
   alluvial_df <- base_df |>
     dplyr::group_by(region_wb, income_group3, scenario_label) |>
     dplyr::summarise(abs_cost_diff = sum(abs_cost_diff, na.rm = TRUE), .groups = "drop") |>
@@ -49,13 +49,8 @@ plot_cost_distribution_alluvial_scenarios <- function(output_dir, country_scenar
   scenario_nodes <- levels(droplevels(alluvial_df$scenario_label))
   region_nodes <- levels(droplevels(alluvial_df$region_wb))
 
-  # Flows are coloured by origin region with a muted, colourblind-considerate
-  # categorical palette, so each region's ribbon keeps its identity across the
-  # three axes; strata are white with a thin grey outline. The savings-vs-added
-  # split is carried by figure 4 and the caption, not by flow colour.
-  # Hues deliberately avoid the scenario trio (azure, amber, crimson) so region
-  # ribbons are never read as scenario colours: navy, teal, purple, rose,
-  # green, olive, tan, slate.
+  # Flow colour identifies the origin region across all three axes.
+  # It does not distinguish savings from additional costs.
   region_flow_palette_base <- c(
     "#1B5AA0", "#3D8B8B", "#8C6BB1", "#C26B8A",
     "#61A960", "#6E7F3E", "#A67C52", "#7A7F87"
@@ -64,17 +59,15 @@ plot_cost_distribution_alluvial_scenarios <- function(output_dir, country_scenar
     region_flow_palette_base[seq_along(region_nodes)],
     region_nodes
   )
-  # Scenario names keep the co-benefit palette shared by manuscript figs 1-4
-  # (blue = largest co-benefits, amber = intermediate, dark red = smallest),
-  # applied to the stratum text rather than to heavy fills.
+  # Scenario colours match Figures 1-4 of the earlier manuscript:
+  # blue = largest co-benefits, amber = intermediate, dark red = smallest.
   scenario_cols <- c(
     "SSP1-2.6" = "#0072B2",
     "SSP2-4.5" = "#E69F00",
     "SSP5-8.5" = "#B2182B"
   )
-  # Strata are filled solid (regions in their ribbon colour, income groups in a
-  # light neutral, scenarios in the co-benefit palette); ribbons re-use the
-  # region hue at lower alpha so each stratum visually feeds its own flows.
+  # Region and scenario strata use their respective palettes; income groups
+  # use neutral fills. Ribbons use the region colour at lower opacity.
   inc_fill <- c(
     "Low income" = "#EDF0F3",
     "Middle income" = "#D4DAE1",
@@ -138,8 +131,7 @@ plot_cost_distribution_alluvial_scenarios <- function(output_dir, country_scenar
       position = "top"
     ) +
     ggplot2::scale_y_continuous(expand = c(0.01, 0)) +
-    # Legend restricted to the region entries only, so the neutral income greys
-    # and the scenario co-benefit colours never appear as legend keys.
+    # Show only regions in the legend.
     ggplot2::scale_fill_manual(
       values = node_fill, breaks = region_nodes, name = NULL,
       labels = function(x) gsub(" \\(.*\\)$", "", x)
@@ -166,11 +158,8 @@ plot_cost_distribution_alluvial_scenarios <- function(output_dir, country_scenar
                                    override.aes = list(alpha = 1, color = NA))
     )
 
-  # Clean stratum labels: node name only, no in-figure numeric annotations. The
-  # shares and monetary values are carried by the caption and the burden table.
-  # Labels for tall strata sit inside the box; labels for thin strata are
-  # repelled outside (left of the region axis, right of the scenario axis) so
-  # the small regions do not overprint each other.
+  # Label strata by name. Shares and monetary values are in the caption and
+  # burden table. Place labels outside strata when needed to avoid overlap.
   stratum_pos <- ggplot2::ggplot_build(figure_base)$data[[2]] |>
     tibble::as_tibble() |>
     dplyr::transmute(x = x, y = (ymin + ymax) / 2, h = ymax - ymin,
@@ -179,9 +168,8 @@ plot_cost_distribution_alluvial_scenarios <- function(output_dir, country_scenar
     dplyr::mutate(frac = h / sum(h)) |>
     dplyr::ungroup()
 
-  # All region labels sit outside-left of the axis (dark ink, right-aligned),
-  # so long names never spill out of their coloured stratum; income and
-  # scenario labels sit inside their strata when tall enough.
+  # Place region labels to the left of the axis. Income and scenario labels
+  # sit inside their strata when there is enough space.
   labels_in <- stratum_pos |> dplyr::filter(frac >= 0.055, x > 1)
   labels_left <- stratum_pos |> dplyr::filter(x == 1 | (frac < 0.055 & x == 2))
   labels_right <- stratum_pos |> dplyr::filter(frac < 0.055, x == 3)

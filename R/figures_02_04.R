@@ -1,4 +1,4 @@
-# Manuscript Figures 2--4: exposure trajectories, burden maps, and regional burden.
+# Earlier manuscript, Figures 2--4: exposure trajectories, burden maps, and regional burden.
 options(stringsAsFactors = FALSE)
 code_root <- get_code_root()
 source(file.path(code_root, "R", "common.R"))
@@ -17,10 +17,8 @@ PT_GRAY <- "#AEB8C2"   # neutral data-point fill for binscatters
 
 SCEN_ORDER <- c("RCP26", "RCP45", "RCP85")
 SCEN_LABS  <- c(RCP26 = "SSP1-2.6", RCP45 = "SSP2-4.5", RCP85 = "SSP5-8.5")
-# scenario colours graded by co-benefit: blue = largest projected co-benefits,
-# amber = intermediate, dark red = smallest; matches the blue = benefit /
-# red = burden semantics of the diverging maps (identity always doubled by an
-# explicit legend or panel title; hues are CVD-separable with distinct lightness)
+# Scenario colours: blue = largest projected co-benefits, amber = intermediate,
+# dark red = smallest. Legends and panel titles also identify the scenarios.
 FAN_STROKE <- c(RCP26 = "#0072B2", RCP45 = "#E69F00", RCP85 = "#B2182B")
 FAN_ALPHA  <- c(RCP26 = 0.32, RCP45 = 0.50, RCP85 = 0.30)
 OBS_LINE   <- "#ABABAB"   # observed-history hairlines (grey, so amber stays free)
@@ -233,30 +231,31 @@ mrec <- mon[mon$year >= 2016 & mon$year <= 2020 &
               is.finite(mon$pm25_pop_weighted) & is.finite(mon$POP_EST), ]
 
 # =============================================================================
-# figM2 - from exposure to inactivity, per scenario (manuscript Figure 2)
+# figM2 - exposure and inactivity (Figure 2 of the earlier manuscript)
 #   a-c: observed country PM2.5 trajectories 2000-2020 + projected paths to
 #        2050 (per scenario columns)
-#   d-f: observed country PI prevalence 2000-2020 + projected 2050 levels
+#   d:   exposure-distribution shift; e: monthly exposure climatology
+#   f:   global mean inactivity trajectory
+#   g-i: observed country PI prevalence 2000-2020 + projected 2050 levels
 #        (bounded-logit route), column-aligned with a-c
-#   g:   Monte-Carlo wedge of the projected global bounded reduction
 # =============================================================================
 save_figure("figM2_exposure_pi_projection", 12.6, 11.4, function() {
   layout(rbind(c(1, 2, 3), c(4, 5, 6), c(7, 8, 9)), heights = c(1, 1.05, 1))
   par(oma = c(0.9, 0.6, 0.6, 0.3))
 
   # --- a-c: exposure fans
-  # NOTE: the observed history uses the `pm25` annual country series, i.e. the
-  # SAME series that the projection route anchors on (pm25_obs_2020 == pm25 at
-  # 2020), so projected paths start exactly where the observed lines end.
+  # Observed history uses the annual country series `pm25`, which also anchors
+  # the projections (pm25_obs_2020 == pm25 at 2020), so projected paths start
+  # where the observed lines end.
   # The estimation exposure (pm25_mean) is a different aggregation.
   par(mar = c(2.9, 3.9, 1.8, 1.3))
   obs <- panel[is.finite(panel$pm25), c("objectid", "año", "pm25")]
   obs <- merge(obs, pop_by_obj, by = "objectid", all.x = TRUE)
   yrs <- sort(unique(obs$año))
   med_obs <- sapply(yrs, function(y) { dd <- obs[obs$año == y, ]; wq(dd$pm25, dd$pop, 0.5) })
-  # Show every observed trajectory and projected endpoint.  The previous
-  # 99.5th-percentile cap (about 80.5 ug/m3) clipped observed country-years
-  # that reach 101.5 ug/m3 in panels a-c.
+  # Show every observed trajectory and projected endpoint. A 99.5th-percentile
+  # cap (about 80.5 ug/m3) would exclude observed country-years that reach
+  # 101.5 ug/m3 in panels a-c.
   fan_pm_max <- max(
     obs$pm25,
     scen$pm25_obs_2020_ugm3,
@@ -432,7 +431,7 @@ save_figure("figM2_exposure_pi_projection", 12.6, 11.4, function() {
 
 # =============================================================================
 # figM3 - projected reductions and burden by country: PI reduction, avoided
-# deaths, and cost savings (3 map rows x 3 scenarios, merged manuscript figure)
+# deaths, and cost savings (3 map rows x 3 scenarios).
 # =============================================================================
 save_figure("figM3_projection_burden_maps", 11.6, 7.5, function() {
   layout(rbind(c(1, 2, 3), c(4, 4, 4), c(5, 6, 7), c(8, 8, 8), c(9, 10, 11), c(12, 12, 12)),
@@ -481,12 +480,10 @@ save_figure("figM3_projection_burden_maps", 11.6, 7.5, function() {
   }
 })
 
-# figT1_burden_by_region - graphical replacement for manuscript Table 1: three
-# shaded heatmap panels (avoided deaths, avoided productivity losses, and % of
-# GDP), each a
-# region x scenario grid with cells shaded by magnitude (blue = larger avoided
-# burden, red = added burden) and the value printed in every cell; the Global
-# total is a bold, separated row at the top of each panel
+# figT1_burden_by_region - regional burden by scenario: avoided deaths,
+# avoided productivity losses, and % of GDP. Cells show values and are shaded
+# blue for avoided burden and red for added burden. Global totals are shown
+# in the top row of each panel.
 # =============================================================================
 save_figure("figT1_burden_by_region", 12.0, 6.0, function() {
   layout(matrix(1:3, 1, 3), widths = c(1.62, 1, 1))
@@ -515,9 +512,8 @@ save_figure("figT1_burden_by_region", 12.0, 6.0, function() {
   y_glob <- R + 1.4                                # sample total sits above, with a gap
 
   # Diverging palette (ColorBrewer RdBu, reversed): deep red = added burden,
-  # white = none, deep blue = avoided burden. A two-slope mapping keeps white
-  # fixed at zero, so the small added-burden cells read as red and the negative
-  # range is shown in the colour key.
+  # white = none, deep blue = avoided burden. A two-slope mapping fixes white
+  # at zero; the colour key includes the negative range.
   pal_div <- grDevices::colorRampPalette(c(
     "#B2182B", "#D6604D", "#F4A582", "#FDDBC7",
     "#F7F7F7",

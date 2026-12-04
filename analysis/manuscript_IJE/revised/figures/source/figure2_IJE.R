@@ -1,15 +1,13 @@
 # IJE Figure 2: country-level projected change in physical inactivity under SSP1-2.6, SSP2-4.5, SSP5-8.5,
 # and the Supplementary burden maps (attributable deaths per 100 000; productivity losses, % of GDP).
 #
-# Source: published manuscript figure `figM3_projection_burden_maps`
-# (R/figures_02_04.R at the repository root, lines 108-200 map helpers and 437-482 figure body).
-# The Robinson projection, country polygons, colour ramps, the rule for
-# the common colour limit (98th percentile of absolute values across all three scenarios, rounded up to two
-# significant digits) and the input column are verbatim.
+# Based on `figM3_projection_burden_maps` in R/figures_02_04.R at the repository root.
+# Uses a Robinson projection and a common colour limit: the 98th percentile
+# of absolute values across all three scenarios, rounded up to two significant digits.
 #
-# Figure 2 maps the percentage-point CHANGE in prevalence, PI2050_pct - PI2020_pct (negative = lower
+# Figure 2 maps the percentage-point change in prevalence, PI2050_pct - PI2020_pct (negative = lower
 # inactivity), which equals -pi_reduction_pp_PI0 in the input (checked below). The same limits (+/-z) are
-# used for the three maps, with blue for decreases and red for increases, as in the published maps.
+# used for the three maps, with blue for decreases and red for increases.
 #
 # Usage, from the project root (the folder analysis/ of the repository):
 #   Rscript manuscript_IJE/revised/figures/source/figure2_IJE.R [DATA_ROOT] [OUT_DIR]
@@ -55,7 +53,7 @@ panel_letter <- function(txt, adj_x = -0.14, line = 0.55) {
         font = 2, cex = 1.05, col = INK)
 }
 
-# ---------------------------------------------------------------- Robinson projection + map support (verbatim)
+# ---------------------------------------------------------------- Robinson projection + map support
 rob_lat <- seq(0, 90, by = 5)
 rob_X <- c(1.0000, 0.9986, 0.9954, 0.9900, 0.9822, 0.9730, 0.9600, 0.9427, 0.9216,
            0.8962, 0.8679, 0.8350, 0.7986, 0.7597, 0.7186, 0.6732, 0.6213, 0.5722, 0.5322)
@@ -185,7 +183,7 @@ plot_fig2 <- function() {
        cex = 0.72, col = INK2)
 }
 
-# ---------------------------------------------------------------- Supplementary burden maps (rows 2-3 of published figure)
+# ---------------------------------------------------------------- Supplementary Figure S6: burden maps
 plot_supp_burden <- function() {
   layout(rbind(c(1, 2, 3), c(4, 4, 4), c(5, 6, 7), c(8, 8, 8)), heights = c(1, 0.24, 1, 0.24))
   par(oma = c(0.2, 2.6, 1.8, 0.4), mar = c(0.1, 0.25, 0.6, 0.25))

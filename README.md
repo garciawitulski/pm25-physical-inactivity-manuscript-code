@@ -1,65 +1,44 @@
-# PM2.5 exposure and physical inactivity: manuscript code
+# PM2.5 exposure and physical inactivity
 
-This repository contains the code and processed data accompanying the manuscript *Long-term exposure to fine particulate matter and physical inactivity: an instrumental-variable analysis of 154 countries* (International Journal of Epidemiology), and the figure code of its earlier version, *Impacts of long-term PM2.5 exposure on physical inactivity: quasi-experimental evidence and projected cobenefits of cleaner air pathways*.
+Code and processed data for *Long-term exposure to fine particulate matter and physical inactivity: an instrumental-variable analysis of 154 countries*, under revision at the *International Journal of Epidemiology*.
 
-- **`analysis/`** holds the full analysis code: instrument construction, estimation, sensitivity analyses, projections and attributable burden, the analyses added in the IJE revision, and the IJE tables and figures. `analysis/README.md` maps each result to its script.
-- **`R/`** and **`run_all.R`** reproduce the five main figures of the earlier version from the processed inputs in `data/`. These are described below.
+Christian García-Witulski, Mariano Rabassa, Oscar Melo, Juliana Helo Sarmiento and Valentina Strappa.
 
-Generated artifacts are not tracked.
+## Start here
 
-## Figure map
+The current analysis is in [`analysis/`](analysis/README.md). Its guide links the manuscript tables and supplementary figures to their scripts. The [reproduction instructions](analysis/REPRODUCING.md) describe the inputs, software, settings and run order.
 
-| Manuscript figure | Script | Output stem |
-|---|---|---|
-| Figure 1 | `R/figure_01.R` | `figure_1_regression_models` |
-| Figure 2 | `R/figures_02_04.R` | `figM2_exposure_pi_projection` |
-| Figure 3 | `R/figures_02_04.R` | `figM3_projection_burden_maps` |
-| Figure 4 | `R/figures_02_04.R` | `figT1_burden_by_region` |
-| Figure 5 | `R/figure_05.R` | `figure_5_cost_distribution_alluvial` |
+The repository includes processed panels and figure inputs. Rebuilding the full analysis also requires external raw data and intermediate files listed in the reproduction instructions. There is no single command that rebuilds the entire revised paper from a fresh clone.
 
-All files are written to `outputs/` in PDF and PNG format. Figures 1 and 5 are also written as TIFF files.
+## Repository contents
 
-## Software
+| Location | Contents |
+|---|---|
+| [`analysis/`](analysis/README.md) | Instrument construction, estimation, sensitivity analyses, projections and attributable burden |
+| [`analysis/code/20_IJE_revision/`](analysis/code/20_IJE_revision/OUTPUTS.md) | Additional analyses and tables for the revision |
+| [`analysis/manuscript_IJE/revised/`](analysis/manuscript_IJE/revised/) | Figure scripts, table template and output folders for the revised manuscript |
+| [`data/`](data/README.md) | Processed panels, instrument and figure inputs |
+| [`R/`](R/) | Figure scripts from the earlier version; two also produce supplementary figures in the IJE version |
 
-The code was validated with R 4.6.1. Install the required CRAN packages with:
+Generated figures, tables and logs are not tracked.
 
-```r
-Rscript requirements.R
-```
+## Tables and figures of the IJE version
 
-## Included inputs
+| Output | Code |
+|---|---|
+| Tables 1–2 and supplementary tables | [Analysis-to-script map](analysis/README.md#map-from-results-to-scripts) and [revision outputs](analysis/code/20_IJE_revision/OUTPUTS.md) |
+| Figure 1 | [`figure1_IJE.R`](analysis/manuscript_IJE/revised/figures/source/figure1_IJE.R) |
+| Figure 2 and Supplementary Figure S6 | [`figure2_IJE.R`](analysis/manuscript_IJE/revised/figures/source/figure2_IJE.R) |
+| Supplementary Figures S1–S8 | [Supplementary figure map](analysis/README.md#supplementary-figures) |
 
-The repository includes the following processed inputs:
+The current analysis uses Stata 15 or newer and R 4.6.1. Package requirements and commands are listed in the [reproduction instructions](analysis/REPRODUCING.md).
 
-```text
-Data_base.csv
-coef_allmodels_pm25.csv
-final_country_anio_panel.dta
-final_country_anio_panel_sector.dta
-PM25_mensual_pop_long.csv
-outputs/shift_upwind_country_year.csv
-outputs/derived/pm25_country_scenario_figure_data.csv
-outputs/derived/msa_temperature_style_previews/world_coords.csv
-outputs/derived/msa_temperature_style_previews/world_attributes.csv
-outputs/alternative_burden_ccpi_style_histPM_PI2020/final/global_summary_histPM_PI2020.csv
-```
+## Figures of the earlier version
 
-See `data/README.md` for an inventory. The files retain the directory structure expected by the figure scripts.
+The root `run_all.R` generates the five figures of the earlier manuscript from the supplied processed data. It does not run the revised IJE analyses. See the [earlier-version figure guide](EARLIER_FIGURES.md) for the figure map and commands.
 
-## Run
+## Citation and contact
 
-PowerShell:
+For the study, cite the manuscript listed above using its publication details when available. When referring to this code, include the repository URL and the commit used; [`CITATION.cff`](CITATION.cff) provides the code citation metadata.
 
-```powershell
-Rscript requirements.R
-Rscript run_all.R
-```
-
-Bash:
-
-```bash
-Rscript requirements.R
-Rscript run_all.R
-```
-
-The runner uses `data/` by default and validates all required inputs before generating any figure. To use an alternative copy of the inputs, set the optional `PM25_DATA_ROOT` environment variable to its root directory.
+Correspondence: [Christian García-Witulski](mailto:christian_garcia@uca.edu.ar).

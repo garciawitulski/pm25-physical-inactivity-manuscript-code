@@ -1,14 +1,10 @@
-# IJE Figure 1 (combined, 9 panels: exposure trajectories, exposure distribution, monthly
-# climatology, mean inactivity trajectory and country inactivity trajectories).
+# IJE Figure 1: exposure and physical inactivity in 9 panels.
 #
-# Source: published manuscript figure `figM2_exposure_pi_projection`
-# (R/figures_02_04.R at the repository root, lines 201-430).
-# Revised version: panel F interval from common draws; inactivity axes labelled WHO-modelled.
-# Data preparation and every plotted quantity are copied verbatim; the panel arrangement follows the
-# published nine-panel figure (A-C PM2.5 trajectories by scenario; D exposure-distribution shift;
-# E monthly exposure climatology; F mean inactivity trajectory; G-I country inactivity trajectories).
-# Presentation-only changes: journal canvas (183 mm wide), device pointsize and a few cex values raised,
-# legend wording spelled out. Outputs: TIFF (LZW) and PNG at 600 dpi for IJE; vector PDF.
+# Based on `figM2_exposure_pi_projection` in R/figures_02_04.R at the repository root.
+# Panels A-C show PM2.5 trajectories by scenario; D, the exposure-distribution shift;
+# E, monthly exposure climatology; F, mean inactivity; G-I, country inactivity trajectories.
+# Panel F uses common-draw intervals. Inactivity axes are labelled WHO-modelled.
+# Width: 183 mm. Outputs: TIFF (LZW) and PNG at 600 dpi; vector PDF.
 #
 # Usage, from the project root (the folder analysis/ of the repository):
 #   Rscript manuscript_IJE/revised/figures/source/figure1_IJE.R [DATA_ROOT] [OUT_DIR] [COMMONDRAW_CSV]
@@ -51,7 +47,7 @@ if (!file.exists(commondraw_csv)) {
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ---------------------------------------------------------------------------
-# Style + helpers (verbatim from figures_02_04.R unless marked IJE)
+# Style and helpers adapted from R/figures_02_04.R
 # ---------------------------------------------------------------------------
 INK <- "#1a1a1a"; INK2 <- "#4d4d4d"; MUTED <- "#7a7a7a"
 GRID_HAIR <- "#ececec"; SPINE <- "#8c8c8c"
@@ -63,7 +59,7 @@ OBS_LINE   <- "#ABABAB"
 xlab_pm <- expression(paste("Population-weighted PM"[2.5], " (", mu, "g/m"^3, ")"))
 
 read_csv0 <- function(path) utils::read.csv(path, check.names = FALSE, na.strings = c("", "NA", "."), comment.char = "")
-# Revised version: common-draw intervals for the mean change in prevalence
+# Common-draw intervals for the mean change in prevalence
 cd_global <- read_csv0(commondraw_csv)
 cd_global <- cd_global[cd_global$region_wb == "Global", ]
 alpha_col <- function(col, a) grDevices::adjustcolor(col, alpha.f = a)
@@ -103,7 +99,7 @@ wmean <- function(x, w) {
 }
 
 # ---------------------------------------------------------------------------
-# Data (verbatim)
+# Data
 # ---------------------------------------------------------------------------
 cat("loading data...\n")
 panel <- read_csv0(file.path(root, "Data_base.csv"))
@@ -140,7 +136,7 @@ col_dn <- "#2166AC"; col_up <- "#B2182B"
 printed <- list()
 
 # ---------------------------------------------------------------------------
-# Panels (bodies verbatim from figures_02_04.R; letters passed as arguments)
+# Panels; letters are passed as arguments
 # ---------------------------------------------------------------------------
 panel_pm_fan <- function(s, letter) {
   d <- scen[scen$scenario == s & is.finite(scen$pm25_obs_2020_ugm3) &
@@ -234,7 +230,7 @@ panel_climatology <- function(letter) {
 
 panel_pi_mean <- function(letter) {
   glo <- lapply(SCEN_ORDER, function(s) {
-    # Revised version: 95% interval from 10,000 common draws of the IV coefficient
+    # 95% interval from 10,000 common draws of the IV coefficient
     # (one draw applied to every country), population-weighted mean change in
     # prevalence, from code/20_IJE_revision/04_burden_revision.do
     d <- d_all[d_all$scenario == s, ]
@@ -302,7 +298,7 @@ panel_pi_fan <- function(s, letter) {
 }
 
 # ---------------------------------------------------------------------------
-# Figure 1 (combined, 9 panels, as in the published figure): a-c exposure fans;
+# Figure 1 (9 panels): a-c exposure fans;
 # d exposure distribution; e monthly climatology; f mean inactivity trajectory;
 # g-i country inactivity trajectories
 # ---------------------------------------------------------------------------

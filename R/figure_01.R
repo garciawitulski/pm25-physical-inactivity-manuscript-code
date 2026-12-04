@@ -1,4 +1,5 @@
-# Manuscript Figure 1: IV identification, pooled estimates, and sector decomposition.
+# IV identification, pooled estimates, and sector decomposition.
+# Figure 1 of the earlier manuscript; Supplementary Figure S3 of the IJE version.
 code_root <- get_code_root()
 source(file.path(code_root, "R", "common.R"))
 load_reproduction_packages()
@@ -139,8 +140,7 @@ curve_df <- tidyr::crossing(pm = pm_grid, coef_overall) |>
     is_bench = model_label == bench_key
   )
 
-# Sex-specific benchmark curves (no CI ribbon, plotted as supporting lines so
-# the heterogeneity from the abstract is visible in the figure itself).
+# Sex-specific benchmark curves, shown without CI ribbons.
 sex_curve_df <- tidyr::crossing(pm = pm_grid, coef_bench_sex) |>
   dplyr::mutate(
     delta_x = log(pm / 5) / log(1.1),
@@ -158,7 +158,7 @@ sample_df <- panel_df |>
   dplyr::filter(dplyr::if_all(dplyr::all_of(needed), ~ !is.na(.x))) |>
   dplyr::filter(pm25_mean >= pm_min, pm25_mean <= pm_max)
 
-# Full IV sample (no PM2.5 percentile restriction) used by the new Panel B
+# Full IV sample (no PM2.5 percentile restriction) used by the Panel B
 # binscatters and the IV dose-response. Includes the wind shift-share instrument.
 needed_iv <- c(
   "PI0", "lnpm25", "pm25_mean", "lnz_wind", climate_vars, socio_vars,
@@ -218,8 +218,7 @@ make_dose_panel <- function(colour_residuals = FALSE, title_suffix = "") {
   curve_sens <- curve_df |> dplyr::filter(!is_bench)
   curve_main <- curve_df |> dplyr::filter(is_bench)
 
-  # Endpoint labels for the alternative-spec curves so the reader can tell
-  # which grey line is which without having to consult panel A.
+  # Label each alternative-specification curve at its endpoint.
   curve_sens_labels <- curve_sens |>
     dplyr::group_by(model_short) |>
     dplyr::slice_max(pm, n = 1, with_ties = FALSE) |>
@@ -276,10 +275,9 @@ make_dose_panel <- function(colour_residuals = FALSE, title_suffix = "") {
       ggplot2::aes(x = pm, y = effect),
       color = "#163B73", linewidth = 1.15
     ) +
-    # Sex-specific benchmark curves: dashed, thinner, anchored at the right
-    # edge with sex labels so the heterogeneity is immediately visible. Colors
-    # are hardcoded per geom_line so they don't conflict with the region color
-    # scale used for the residualised scatter further down.
+    # Sex-specific curves use thin dashed lines and labels at the right edge.
+    # Set colours per geom_line to preserve the region colour scale used by
+    # the residualised scatter below.
     ggplot2::geom_line(
       data = sex_curve_df |> dplyr::filter(sex_label == "Men"),
       ggplot2::aes(x = pm, y = effect, group = sex_label),
@@ -411,10 +409,9 @@ make_dose_panel <- function(colour_residuals = FALSE, title_suffix = "") {
 
 # ---------------------------------------------------------------------------
 # Panel B: IV identification + dose-response. Visualises the benchmark Model 5
-# IV (instrument: lnz_wind, the monthly wind-adjusted shift-share). Mirrors the
-# annotation density of the standalone options (a) and (e): in-plot slope and
-# F boxes, equation subtitles, WHO threshold ticks, median/p95 markers, and
-# Linear / Quadratic-at-median value tags.
+# IV (instrument: lnz_wind, the monthly wind-adjusted shift-share). Annotations
+# show slopes, F-statistics, equations, WHO thresholds, median/p95 markers,
+# and Linear / Quadratic-at-median values.
 # ---------------------------------------------------------------------------
 make_iv_dose_panel <- function() {
   fs_form <- stats::as.formula(paste0(
@@ -498,9 +495,9 @@ make_iv_dose_panel <- function() {
   fs_bin <- binscatter(z_resid, pm_resid)
   rf_bin <- binscatter(z_resid, pi_resid)
 
-  # Obradovich-style fan of fitted lines for the binscatter panels: each thin
-  # line is one draw of (intercept, slope) from the OLS fit's joint coefficient
-  # distribution on the residualised data (replaces the geom_smooth CI ribbon).
+  # Obradovich-style fan of fitted lines: each thin line is one draw of
+  # (intercept, slope) from the OLS fit's joint coefficient distribution
+  # on the residualised data.
   fan_line_draws <- function(x, y, n_draw = 400, seed = 1) {
     d <- data.frame(x = x, y = y)
     d <- d[is.finite(d$x) & is.finite(d$y), ]
@@ -520,8 +517,7 @@ make_iv_dose_panel <- function() {
   fs_fan <- fan_line_draws(z_resid, pm_resid, seed = 20260711)
   rf_fan <- fan_line_draws(z_resid, pi_resid, seed = 20260712)
 
-  # Theme matches the typography of clean_forest_panel (A) and sector_panel (C)
-  # so the three panels feel visually coherent.
+  # Use the same typography as clean_forest_panel (A) and sector_panel (C).
   sub_theme <- ggplot2::theme_classic(base_size = 9) +
     ggplot2::theme(
       panel.grid.major = ggplot2::element_line(color = "#E6EAF0", linewidth = 0.25),
@@ -604,8 +600,8 @@ make_iv_dose_panel <- function() {
   pm_grid  <- seq(5, pm_grid_max, by = 0.5)
   ln5      <- log(5) / log(1.1)
 
-  # Monte-Carlo coefficient draws for the Obradovich-style trajectory fans in
-  # the cumulative- and marginal-effect panels (they replace the CI ribbons).
+  # Monte-Carlo coefficient draws for the Obradovich-style trajectory fans
+  # in the cumulative- and marginal-effect panels.
   # Draws are parametric: linear IV beta ~ N(beta_lin, se_lin^2); quadratic IV
   # (b1, b2) ~ MVN((bq1, bq2), Vq) with the cluster-robust vcov, via Cholesky.
   set.seed(20260710)
@@ -677,10 +673,8 @@ make_iv_dose_panel <- function() {
   }
   lin_fan <- tibble::tibble(yd = lin_draws)
 
-  # Pick y_top so the full Quadratic CI band fits with a generous visual margin.
-  # The Linear IV does NOT use a ribbon in this panel (its CI grows linearly
-  # with PM and would dominate the canvas), so y_top is driven by the quadratic
-  # ribbon only, plus ~10 pp of breathing room.
+  # Set y_top from the Quadratic CI band, with a margin of ~10 pp.
+  # The Linear IV ribbon is omitted; its CI grows linearly with PM.
   hi_quad_max <- if (has_quad) max(curve_df$hi_quad, na.rm = TRUE) else 0
   lo_quad_min <- if (has_quad) min(curve_df$lo_quad, na.rm = TRUE) else 0
   max_visible <- max(hi_quad_max, max(curve_df$delta_lin, na.rm = TRUE))
@@ -743,7 +737,7 @@ make_iv_dose_panel <- function() {
   if (has_quad) {
     cum_plot <- cum_plot +
       # Obradovich-style fan: one thin trajectory per joint coefficient draw
-      # (replaces the delta-method CI ribbon; clipped by coord_cartesian)
+      # (clipped by coord_cartesian)
       ggplot2::geom_line(data = cum_fan,
                          ggplot2::aes(x = pm, y = y, group = draw),
                          inherit.aes = FALSE,
@@ -815,7 +809,7 @@ make_iv_dose_panel <- function() {
     ggplot2::geom_vline(xintercept = pm_p95, color = "#1B7837",
                         linetype = "dashed", linewidth = 0.3, alpha = 0.5) +
     # Linear-IV fan: each draw has a constant marginal effect, so one thin
-    # horizontal line per draw (replaces the grey CI ribbon)
+    # horizontal line per draw.
     ggplot2::geom_segment(data = lin_fan,
                           ggplot2::aes(x = min(pm_grid), xend = max(pm_grid),
                                        y = yd, yend = yd),
@@ -904,9 +898,8 @@ bench_band_clean <- tibble::tibble(
   ymax = which(model_levels == "Benchmark IV") + 0.45
 )
 
-# Monte-Carlo draw clouds for the forest panels: with no continuous axis to
-# fan across, each coefficient's sampling distribution is shown as a cloud of
-# 400 translucent draws around the point estimate (replaces the CI whiskers).
+# Forest panels show each coefficient's sampling distribution as a cloud of
+# 400 translucent Monte-Carlo draws around the point estimate.
 set.seed(20260713)
 forest_draws <- coef_plot |>
   dplyr::select(model_short, outcome_label, is_benchmark, beta, se) |>
@@ -1074,7 +1067,7 @@ sector_panel <- ggplot2::ggplot(
   )
 
 
-# Assemble and export only the version used in the main manuscript.
+# Assemble and export the figure.
 v3_triple <- patchwork::wrap_elements(full = make_iv_dose_panel()) /
   clean_forest_panel /
   sector_panel +
